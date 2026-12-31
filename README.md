@@ -3,20 +3,18 @@
 # Kino Social
 
 **Español.** Una red social pequeña dentro de Kino: cuenta lo que ves, comenta, sigue a otras personas y únete a comunidades.
-Para instalarlo, abre Kino ▸ Plugins ▸ **De Kino** y toca **Instalar**. Necesita Kino 0.9.78 o más reciente.
+Para instalarlo, abre Kino ▸ Plugins ▸ **Agregar plugins**, busca «Kino Social» y toca **Instalar**. Necesita Kino 0.9.78 o más reciente.
 
 **English.** A small social network inside Kino: share what you watch, comment, follow people and join communities.
-To install it, open Kino ▸ Plugins ▸ **From Kino** and tap **Install**. It needs Kino 0.9.78 or newer.
+To install it, open Kino ▸ Plugins ▸ **Add plugins**, search for "Kino Social" and tap **Install**. It needs Kino 0.9.78 or newer.
 
 ## Kinos
 
-**Español.** Desde la 0.7.0, junto al corazón de cada publicación hay una estrella: cada toque le regala uno de tus kinos a
-quien la escribió (ganas una cada 10 minutos que ves, hasta 20 al día). Tu saldo está en tu perfil, y hacia las 8 p. m. te llega un
-aviso con tu saldo si tienes kinos; lo apagas en Ajustes ▸ Plugins ▸ Kino Social ▸ «Aviso diario de saldo».
+**Español.** Los kinos están apagados desde Kino 1.1.0: no se ganan ni se regalan, y Kino Social no muestra la estrella, el saldo ni el
+aviso diario.
 
-**English.** From 0.7.0, next to each post's heart there is a star: each tap gives one of your Kinos to its author (you earn one
-every 10 minutes you watch, up to 20 a day). Your balance is on your profile, and around 8 p.m. a notice tells you your balance if you
-have Kinos; switch it off in Settings ▸ Plugins ▸ Kino Social ▸ "Daily balance notice".
+**English.** Kinos are switched off since Kino 1.1.0: nobody earns or gives them, and Kino Social shows no star, no balance and no
+daily notice.
 
 ## Moderation / Moderación
 
@@ -30,7 +28,7 @@ al tercero en 12 horas no puedes publicar ni comentar durante 12 horas. Los avis
 
 A small social network inside Kino: a feed of what people write and watch, likes, one level of comments, profiles,
 @handles and people to follow. It is a **screen plugin** (`"screen"`, apiVersion 16) and the only Kino plugin with a server
-of its own (`129-158-250-81.sslip.io`, an Oracle Cloud server; code in [kinotvapp/kino-social-backend](https://github.com/kinotvapp/kino-social-backend)).
+of its own (code in [kinotvapp/kino-social-backend](https://github.com/kinotvapp/kino-social-backend)).
 
 ## How it is built
 
@@ -124,7 +122,7 @@ lo siguiente que comparta con `publish: true` sale sin pasar por la revisión.
 
 - The allowed plugins are Kino Social's setting **«Plugins que publican directo»** (by the address the plugin was installed
   from, `@ref` cut, compared ignoring case; synced to the person's other devices). The person removes one on their own
-  profile (bottom of the page) or in Ajustes ▸ Plugins ▸ Kino Social. At most 20; a 21st drops the oldest.
+  profile (bottom of the page) or in Ajustes ▸ Kino Social. At most 20; a 21st drops the oldest.
 - A direct post goes through everything a post from the composer does: the swear mask, moderation, rate limits and a mute.
 - **Any failure is a draft, never an error**: no saved session, muted, rate limited, offline, a card the server refuses, or
   no time left in the call (Kino gives a provider 10 s) answers `{ status: "draft", ... }` and the person reviews it.
@@ -171,7 +169,7 @@ The same card (same plugin, title and route) twice keeps one draft.
 
 `library` (read what you watched), `tracking` (Kino tells it when you finish an episode or a movie), `identity` (who you
 are, without a login), `ai` (the swear filter's fallback), `schedule` (checking for notices in the background) and
-`notifications` (notices in the bell) and `coins` (your Kino coins: the balance, and giving one for a post; Kino 0.9.78).
+`notifications` (notices in the bell) and `coins` (Kino coins, switched off since Kino 1.1.0).
 Each shows its line on the install sheet and can be switched off in Ajustes (`coins` by disabling the plugin).
 
 ## Changes
